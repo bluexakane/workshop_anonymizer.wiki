@@ -26,21 +26,19 @@
 # วิธีติดตั้งและเข้าใช้งาน
 
 
-1. Launch a Postgresql Docker Container
+1. เปิดตัว Postgresql Anonymizer Docker Container โดยใช้คำสั่ง
 
 `docker run -d -e POSTGRES_PASSWORD=x -p 6543:5432 registry.gitlab.com/dalibo/postgresql_anonymizer`
 
-*** Check running container with "docker ps"
+*** Check running container with `docker ps`
 
-2. Run your container
+2. เรียกใช้ PostgreSQL Anonymizer Container
 
 `docker exec -it container-id bash`
 
-*** container-id = Your Postgresql Container ID, check by:
+*** container-id = Your Postgresql Container ID, check by `docker ps`
 
-`docker ps`
-
-3. Launch your Postgresql Anonymizer in container. 
+3. เรียกใช้งาน Postgresql Anonymizer ในตัว container. 
 
 `psql --host=localhost --port=5432 --user=postgres`
 
@@ -48,35 +46,36 @@
 ***
 
 
-# Basic Command in Postgresql
+# คำสั่งพื้นฐานใน PostgreSQL
 
-- List available databases.
+- โชว์ database ทั้งหมด
 
 `\l`
 
-- Switch connection to a new database.
+- ใช้งาน database
 
 `\c dbname`
 
 *** dbname = Your database name
-- List available tables.
+
+- โชว์ table ใน database
 
 `\dt`
 
-- Describe a table such as a column, type, modifiers of columns, etc.
+- บอกรายละเอียดเกี่ยวกับ table
 
 `\d table_name`
 
 *** table_name = Your table name
 
-- Know all available psql commands.
+- โชว์คำสั่งใน PostgreSQL อื่นๆที่ใช้งานได้
 
 `\?`
 
-- Exit Postgresql
+- ออกจาก PostgreSQL
 
 `\q`
 
-or 
+หรือ
 
 CTRL + Z
